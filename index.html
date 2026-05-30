@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meowketplace</title>
+  <link rel="icon" type="image/jpeg" href="images/cat-1.jpg">
+  <link rel="apple-touch-icon" href="images/cat-1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">moving sale</p>
+      <h1>Meowketplace</h1>
+      <p class="tagline">Good stuff looking for a new home.</p>
+    </div>
+    <img class="mascot" src="images/cat-1.jpg" alt="Meowketplace mascot">
+  </header>
+
+  <main class="page-shell">
+    <section class="toolbar" aria-label="Site sections">
+      <button class="tab-button active" data-view="stuff">Stuff for sale</button>
+      <button class="tab-button" data-view="projects">Projects</button>
+      <button class="ghost-button" data-pet-prompt="The sorting hat is still buffering. Try the item cards for now.">Sort</button>
+    </section>
+
+    <section id="stuffView" class="view active" aria-labelledby="stuffTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="stuffTitle">Stuff you can buy</h2>
+          <p>Tap any photo for full screen. Tap contact to open WhatsApp with a ready message.</p>
+        </div>
+        <span id="itemCount" class="count-pill"></span>
+      </div>
+      <div id="itemsGrid" class="items-grid"></div>
+    </section>
+
+    <section id="projectsView" class="view" aria-labelledby="projectsTitle">
+      <div class="empty-state">
+        <img class="pet-image" src="images/dog-1.jpg" alt="Project guard dog">
+        <div>
+          <h2 id="projectsTitle">Projects are napping</h2>
+          <p>I can list projects here later. For now, the sale table has the spotlight.</p>
+          <button class="primary-button" data-pet-prompt="Project shelf is empty. The dog has filed a formal nap request.">Try project button</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Lovingly packed by Adarsh Deep Singh and Utkarsh Patel, two humans trying to find good homes for good stuff.</p>
+  </footer>
+
+  <dialog id="petDialog" class="pet-dialog">
+    <button class="close-button" data-close-dialog aria-label="Close popup">x</button>
+    <img id="petDialogImage" class="pet-image" src="images/cat-2.jpg" alt="Funny pet">
+    <h2 id="petDialogTitle">Feature on vacation</h2>
+    <p id="petDialogQuote"></p>
+  </dialog>
+
+  <dialog id="imageDialog" class="image-dialog">
+    <button class="close-button image-close" data-close-image aria-label="Close image">x</button>
+    <button class="image-nav prev" data-prev-image aria-label="Previous image">‹</button>
+    <img id="fullImage" src="" alt="">
+    <button class="image-nav next" data-next-image aria-label="Next image">›</button>
+    <p id="imageCaption"></p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
