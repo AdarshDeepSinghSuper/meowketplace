@@ -426,3 +426,40 @@ dialog::backdrop {
     bottom: 62px;
   }
 }
+
+.item-card.sold {
+  opacity: 0.68;
+}
+
+.item-card.sold .item-photo img {
+  filter: grayscale(0.35);
+}
+
+.sold-badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #332c27;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.sold-price {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.sold-contact {
+  background: #e8e1d8;
+  color: var(--muted);
+  box-shadow: none;
+  cursor: default;
+}
+
+.sold-contact:hover {
+  transform: none;
+}

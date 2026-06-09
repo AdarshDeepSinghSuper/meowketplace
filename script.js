@@ -2,18 +2,18 @@
 const welcomeMessage = "Hi, I saw your Meowketplace listing and I am interested.";
 
 const items = [
-  { name: "65L Cooler", price: 9000, condition: "Like new", category: "Appliances", description: "Crompton Optimus 65, used for only one season.", images: ["images/65l cooler.jpeg"] },
-  { name: "100L Cooler", price: 9300, condition: "Like new", category: "Appliances", description: "Crompton Optimus 100, spacious and clean.", images: ["images/100l cooler.jpeg"] },
-  { name: "Fridge", price: 12500, condition: "New", category: "Appliances", description: "Samsung Inverter 183L 3-Star, under warranty.", images: ["images/frigde.jpeg"] },
-  { name: "Washing Machine", price: 3000, condition: "Good", category: "Appliances", description: "Onida 6.5kg washer, durable and working well.", images: ["images/washing machine.jpeg"] },
-  { name: "Big Bed", price: 2500, condition: "Good", category: "Furniture", description: "6 ft by 4 ft bed in good condition.", images: ["images/big bed.jpeg"] },
-  { name: "Small Bed", price: 1700, condition: "Good", category: "Furniture", description: "6 ft by 3 ft bed, simple and sturdy.", images: ["images/bed small.jpeg"] },
-  { name: "Bed Box Set", price: 12000, condition: "Good", category: "Furniture", description: "Diwan bed box with mattress, made from Sheesham wood and plywood.", images: ["images/bed box 1.jpeg", "images/bed box 2.jpeg"] },
-  { name: "Computer Table", price: 1800, condition: "Good", category: "Furniture", description: "4 ft by 2 ft computer table for a compact setup.", images: ["images/table.jpeg"] },
-  { name: "Folding Table", price: 500, condition: "Good", category: "Furniture", description: "3 ft by 2 ft folding table, easy to store.", images: ["images/folding table.jpeg"] },
+  { name: "65L Cooler", price: 9000, sold: true, condition: "Like new", category: "Appliances", description: "Crompton Optimus 65, used for only one season.", images: ["images/65l cooler.jpeg"] },
+  { name: "100L Cooler", price: 9300, sold: true, condition: "Like new", category: "Appliances", description: "Crompton Optimus 100, spacious and clean.", images: ["images/100l cooler.jpeg"] },
+  { name: "Fridge", price: 12500, sold: true, condition: "New", category: "Appliances", description: "Samsung Inverter 183L 3-Star, under warranty.", images: ["images/frigde.jpeg"] },
+  { name: "Washing Machine", price: 2000, condition: "Good", category: "Appliances", description: "Onida 6.5kg washer, durable and working well.", images: ["images/washing machine.jpeg"] },
+  { name: "Big Bed", price: 2500, sold: true, condition: "Good", category: "Furniture", description: "6 ft by 4 ft bed in good condition.", images: ["images/big bed.jpeg"] },
+  { name: "Small Bed", price: 1700, sold: true, condition: "Good", category: "Furniture", description: "6 ft by 3 ft bed, simple and sturdy.", images: ["images/bed small.jpeg"] },
+  { name: "Bed Box Set", price: 8000, condition: "Good", category: "Furniture", description: "Diwan bed box with mattress, made from Sheesham wood and plywood.", images: ["images/bed box cover.jpeg", "images/bed box room view.jpeg", "images/bed box 1.jpeg", "images/bed box 2.jpeg"] },
+  { name: "Computer Table", price: 1800, sold: true, condition: "Good", category: "Furniture", description: "4 ft by 2 ft computer table for a compact setup.", images: ["images/table.jpeg"] },
+  { name: "Folding Table", price: 500, sold: true, condition: "Good", category: "Furniture", description: "3 ft by 2 ft folding table, easy to store.", images: ["images/folding table.jpeg"] },
   { name: "Gas Stove", price: 1200, condition: "Good", category: "Kitchen", description: "2-burner glass top gas stove.", images: ["images/gas stove.jpeg"] },
-  { name: "Bed Table", price: 300, condition: "Like new", category: "Kitchen", description: "Study or laptop bed table with cup holder.", images: ["images/bed table.jpeg"] },
-  { name: "Cloth Stand", price: 900, condition: "Good", category: "Storage", description: "Large sturdy cloth stand with heavy quality build.", images: ["images/cloth stand.jpeg"] },
+  { name: "Bed Table", price: 300, sold: true, condition: "Like new", category: "Kitchen", description: "Study or laptop bed table with cup holder.", images: ["images/bed table.jpeg"] },
+  { name: "Cloth Stand", price: 900, sold: true, condition: "Good", category: "Storage", description: "Large sturdy cloth stand with heavy quality build.", images: ["images/cloth stand.jpeg"] },
   { name: "Majesty Palm Plant", price: 600, condition: "Good", category: "Plants", description: "Majesty palm with a 12 inch pot.", images: ["images/palm plant.jpeg", "images/palm and spider 2.jpeg"] },
   { name: "Spider Plant", price: 500, condition: "Good", category: "Plants", description: "Spider plant with a wide decorative pot.", images: ["images/spider plant.jpeg", "images/palm and spider 2.jpeg"] },
   { name: "Mystery Plant", price: 400, condition: "Good", category: "Plants", description: "Healthy mystery plant in an 11 inch pot.", images: ["images/some plant 2.jpeg", "images/some plant.jpeg"] }
@@ -53,26 +53,28 @@ function whatsappUrl(itemName) {
 }
 
 function renderItems() {
-  itemCount.textContent = `${items.length} items`;
+  const soldCount = items.filter((item) => item.sold).length;
+  itemCount.textContent = `${items.length - soldCount} available · ${soldCount} sold`;
   itemsGrid.innerHTML = items.map((item, index) => `
-    <article class="item-card">
+    <article class="item-card${item.sold ? " sold" : ""}">
       <div class="photo-wrap">
         <button class="item-photo" data-image-index="${index}" aria-label="Open ${item.name} photos">
           <img src="${item.images[0]}" alt="${item.name}" loading="lazy">
         </button>
         ${item.images.length > 1 ? `<span class="photo-count">${item.images.length} photos</span>` : ""}
+        ${item.sold ? `<span class="sold-badge">Sold</span>` : ""}
       </div>
       <div class="item-body">
         <div class="item-topline">
           <h3>${item.name}</h3>
-          <span class="price">${money(item.price)}</span>
+          <span class="price${item.sold ? " sold-price" : ""}">${money(item.price)}</span>
         </div>
         <p class="item-description">${item.description}</p>
         <div class="item-meta">
           <span class="chip">${item.condition}</span>
           <span class="chip">${item.category}</span>
         </div>
-        <a class="contact-link" href="${whatsappUrl(item.name)}" target="_blank" rel="noopener">Contact seller</a>
+        ${item.sold ? `<span class="contact-link sold-contact">Sold</span>` : `<a class="contact-link" href="${whatsappUrl(item.name)}" target="_blank" rel="noopener">Contact seller</a>`}
       </div>
     </article>
   `).join("");
@@ -137,3 +139,4 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderItems();
+
