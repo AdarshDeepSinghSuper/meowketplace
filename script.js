@@ -54,8 +54,12 @@ function whatsappUrl(itemName) {
 
 function renderItems() {
   const soldCount = items.filter((item) => item.sold).length;
+  const displayItems = [...items].sort((a, b) => Number(a.sold) - Number(b.sold));
+
   itemCount.textContent = `${items.length - soldCount} available · ${soldCount} sold`;
-  itemsGrid.innerHTML = items.map((item, index) => `
+  itemsGrid.innerHTML = displayItems.map((item) => {
+    const index = items.indexOf(item);
+    return `
     <article class="item-card${item.sold ? " sold" : ""}">
       <div class="photo-wrap">
         <button class="item-photo" data-image-index="${index}" aria-label="Open ${item.name} photos">
@@ -77,7 +81,8 @@ function renderItems() {
         ${item.sold ? `<span class="contact-link sold-contact">Sold</span>` : `<a class="contact-link" href="${whatsappUrl(item.name)}" target="_blank" rel="noopener">Contact seller</a>`}
       </div>
     </article>
-  `).join("");
+    `;
+  }).join("");
 }
 
 function setView(viewName) {
@@ -139,4 +144,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderItems();
+
+
 
