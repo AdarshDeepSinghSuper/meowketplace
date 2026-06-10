@@ -2,10 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf2">
+  <meta name="description" content="Affordable pre-loved furniture, appliances, kitchen items, and plants from Adarsh and Utkarsh.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Meowketplace - Good stuff looking for a new home">
+  <meta property="og:description" content="Browse affordable pre-loved items and contact the sellers directly on WhatsApp.">
+  <meta property="og:url" content="https://adarshdeepsinghsuper.github.io/meowketplace/">
+  <meta property="og:image" content="https://adarshdeepsinghsuper.github.io/meowketplace/images/bed%20box%20cover.jpeg">
+  <meta property="og:image:alt" content="An item available on Meowketplace">
   <title>Meowketplace</title>
-  <link rel="icon" type="image/jpeg" href="images/cat-1.jpg">
-  <link rel="apple-touch-icon" href="images/cat-1.jpg">
+  <link rel="icon" type="image/png" href="images/meowketplace-icon.png">
+  <link rel="apple-touch-icon" href="images/meowketplace-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -17,60 +25,73 @@
       <p class="eyebrow">moving sale</p>
       <h1>Meowketplace</h1>
       <p class="tagline">Good stuff looking for a new home.</p>
+      <p class="pickup-note">Pickup details shared on WhatsApp</p>
     </div>
     <img class="mascot" src="images/cat-1.jpg" alt="Meowketplace mascot">
   </header>
 
   <main class="page-shell">
-    <section class="toolbar" aria-label="Site sections">
-      <button class="tab-button active" data-view="stuff">Stuff for sale</button>
-      <button class="tab-button" data-view="projects">Projects</button>
-      <button class="ghost-button" data-pet-prompt="The sorting hat is still buffering. Try the item cards for now.">Sort</button>
+    <section class="toolbar" aria-label="Item controls">
+      <label class="control-label" for="categoryFilter">
+        <span>Category</span>
+        <select id="categoryFilter">
+          <option value="All">All items</option>
+        </select>
+      </label>
+      <label class="control-label" for="sortSelect">
+        <span>Sort</span>
+        <select id="sortSelect">
+          <option value="default">Recommended</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
     </section>
 
-    <section id="stuffView" class="view active" aria-labelledby="stuffTitle">
+    <section class="view active" aria-labelledby="stuffTitle">
       <div class="section-heading">
         <div>
           <h2 id="stuffTitle">Stuff you can buy</h2>
-          <p>Tap any photo for full screen. Tap contact to open WhatsApp with a ready message.</p>
+          <p>Tap a photo for full screen. Contact opens WhatsApp with a ready message.</p>
         </div>
-        <span id="itemCount" class="count-pill"></span>
+        <span id="itemCount" class="count-pill" aria-live="polite"></span>
       </div>
-      <div id="itemsGrid" class="items-grid"></div>
-    </section>
 
-    <section id="projectsView" class="view" aria-labelledby="projectsTitle">
-      <div class="empty-state">
-        <img class="pet-image" src="images/dog-1.jpg" alt="Project guard dog">
-        <div>
-          <h2 id="projectsTitle">Projects are napping</h2>
-          <p>I can list projects here later. For now, the sale table has the spotlight.</p>
-          <button class="primary-button" data-pet-prompt="Project shelf is empty. The dog has filed a formal nap request.">Try project button</button>
-        </div>
-      </div>
+      <section aria-labelledby="availableTitle">
+        <h3 id="availableTitle" class="group-title">Available now</h3>
+        <div id="availableGrid" class="items-grid"></div>
+        <div id="emptyAvailable" class="small-empty" hidden>No available items match this category.</div>
+      </section>
+
+      <details id="soldSection" class="sold-section">
+        <summary><span>Already sold</span><span id="soldCount"></span></summary>
+        <div id="soldGrid" class="items-grid sold-grid"></div>
+      </details>
     </section>
   </main>
 
   <footer class="site-footer">
+    <button class="pet-footer-button" data-pet-prompt="Thanks for visiting. The quality-control cat approves your excellent taste.">A tiny note from quality control</button>
     <p>Lovingly packed by Adarsh Deep Singh and Utkarsh Patel, two humans trying to find good homes for good stuff.</p>
   </footer>
 
-  <dialog id="petDialog" class="pet-dialog">
-    <button class="close-button" data-close-dialog aria-label="Close popup">x</button>
+  <dialog id="petDialog" class="pet-dialog" aria-labelledby="petDialogTitle">
+    <button class="close-button" data-close-dialog aria-label="Close popup">×</button>
     <img id="petDialogImage" class="pet-image" src="images/cat-2.jpg" alt="Funny pet">
-    <h2 id="petDialogTitle">Feature on vacation</h2>
+    <h2 id="petDialogTitle">A note from quality control</h2>
     <p id="petDialogQuote"></p>
   </dialog>
 
-  <dialog id="imageDialog" class="image-dialog">
-    <button class="close-button image-close" data-close-image aria-label="Close image">x</button>
+  <dialog id="imageDialog" class="image-dialog" aria-label="Fullscreen item photos">
+    <button class="close-button image-close" data-close-image aria-label="Close image">×</button>
     <button class="image-nav prev" data-prev-image aria-label="Previous image">‹</button>
     <img id="fullImage" src="" alt="">
     <button class="image-nav next" data-next-image aria-label="Next image">›</button>
-    <p id="imageCaption"></p>
+    <p id="imageCaption" aria-live="polite"></p>
   </dialog>
 
+  <script src="items.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
-
