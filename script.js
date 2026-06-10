@@ -27,6 +27,7 @@ const petDialogQuote = document.querySelector("#petDialogQuote");
 const imageDialog = document.querySelector("#imageDialog");
 const fullImage = document.querySelector("#fullImage");
 const imageCaption = document.querySelector("#imageCaption");
+const imageDots = document.querySelector("#imageDots");
 const imageNavButtons = document.querySelectorAll(".image-nav");
 
 function money(value) {
@@ -50,7 +51,11 @@ function cardMarkup(item) {
         <button class="item-photo" data-image-index="${originalIndex}" aria-label="Open ${item.name} photos">
           <img src="${item.images[0]}" alt="${item.name}" loading="lazy" decoding="async">
         </button>
-        ${item.images.length > 1 ? `<span class="photo-count">${item.images.length} photos</span>` : ""}
+        ${item.images.length > 1 ? `
+          <span class="card-photo-dots" aria-label="${item.images.length} photos">
+            ${item.images.map(() => `<span></span>`).join("")}
+          </span>
+        ` : ""}
         ${item.sold ? `<span class="sold-badge">Sold</span>` : ""}
       </div>
       <div class="item-body">
@@ -108,6 +113,15 @@ function showImage() {
   fullImage.alt = item.name;
   imageCaption.textContent = `${item.name} (${currentImageIndex + 1}/${currentImages.length})`;
   imageNavButtons.forEach((button) => { button.hidden = currentImages.length < 2; });
+  imageDots.hidden = currentImages.length < 2;
+  imageDots.innerHTML = currentImages.map((image, index) => `
+    <button
+      class="image-dot${index === currentImageIndex ? " active" : ""}"
+      data-image-dot="${index}"
+      aria-label="Show photo ${index + 1}"
+      aria-current="${index === currentImageIndex ? "true" : "false"}"
+    ></button>
+  `).join("");
 }
 
 function openImages(itemIndex) {
@@ -131,10 +145,19 @@ document.addEventListener("click", (event) => {
   const promptButton = event.target.closest("[data-pet-prompt]");
   if (promptButton) showPetPrompt(promptButton.dataset.petPrompt);
 
+  const imageDot = event.target.closest("[data-image-dot]");
+  if (imageDot) {
+    currentImageIndex = Number(imageDot.dataset.imageDot);
+    showImage();
+  }
+
   if (event.target.closest("[data-close-dialog]")) petDialog.close();
   if (event.target.closest("[data-close-image]")) imageDialog.close();
   if (event.target.closest("[data-prev-image]")) moveImage(-1);
   if (event.target.closest("[data-next-image]")) moveImage(1);
+
+  if (event.target === imageDialog) imageDialog.close();
+  if (event.target === petDialog) petDialog.close();
 });
 
 document.addEventListener("keydown", (event) => {
